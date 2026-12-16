@@ -1,0 +1,75 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eae5dc;
+  font-family: Arial, sans-serif;
+  color: #292720;
+}
+
+.login-container {
+  width: 90%;
+  max-width: 420px;
+  padding: 45px 35px;
+  background: #fffdf9;
+  border-radius: 8px;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 10px;
+}
+
+.login-container > p {
+  color: #8b8378;
+  margin-bottom: 35px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border: 1px solid #ddd5ca;
+  background: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #8c795e;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  background: #292720;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+button:hover {
+  background: #514735;
+}
+
+#message {
+  margin-top: 18px;
+  font-size: 13px;
+  color: #a33;
+}
