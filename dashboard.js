@@ -1,5 +1,5 @@
 
-const supabase = window.supabaseClient;
+const supabaseClient = window.supabaseClient;
 
 const form = document.getElementById("projectForm");
 const statusText = document.getElementById("status");
