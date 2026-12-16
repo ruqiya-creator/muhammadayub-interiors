@@ -1,0 +1,172 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f1eee8;
+  color: #292720;
+  font-family: Arial, sans-serif;
+}
+
+.header {
+  background: #292720;
+  color: #fff;
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.header h1 span {
+  color: #c5ad8b;
+}
+
+button {
+  background: #292720;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.header button {
+  background: #c5ad8b;
+  color: #292720;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 55px auto;
+}
+
+.container h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.subtitle {
+  color: #888074;
+  margin: 12px 0 35px;
+}
+
+.add-section,
+.projects-section {
+  background: #fffdf9;
+  padding: 30px;
+  margin-bottom: 30px;
+  border: 1px solid #e5dfd5;
+}
+
+h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd5ca;
+  background: #fff;
+  font-size: 14px;
+  font-family: Arial, sans-serif;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+label {
+  font-size: 14px;
+  color: #655d52;
+}
+
+form button {
+  align-self: flex-start;
+  min-width: 190px;
+}
+
+#status {
+  font-size: 14px;
+  color: #655d52;
+}
+
+#projectsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.project-card {
+  border: 1px solid #e5dfd5;
+  padding: 18px;
+  background: #fff;
+}
+
+.project-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.project-card h4 {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.project-card p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.project-card button {
+  margin-top: 10px;
+  background: #8b3932;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 20px;
+  }
+
+  .header h1 {
+    font-size: 15px;
+  }
+
+  .container {
+    margin: 30px auto;
+  }
+
+  .add-section,
+  .projects-section {
+    padding: 20px;
+  }
+}
