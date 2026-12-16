@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | Muhammadayub Interiors</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <main class="login-container">
+    <h1>Admin Panel</h1>
+    <p>Muhammadayub Interiors</p>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Email manzilingiz"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Parolingiz"
+        required
+      >
+
+      <button type="submit">Kirish</button>
+      <p id="message"></p>
+    </form>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
