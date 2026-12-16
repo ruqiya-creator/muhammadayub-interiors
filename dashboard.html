@@ -4,21 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Dashboard | Muhammadayub Interiors</title>
+
   <link rel="stylesheet" href="dashboard.css">
 </head>
+
 <body>
 
   <header class="header">
     <h1>MUHAMMADAYUB <span>INTERIORS</span></h1>
-    <button id="logoutBtn">Chiqish</button>
+    <button type="button" id="logoutBtn">Chiqish</button>
   </header>
 
   <main class="container">
-    <h2>Portfolio boshqaruvi</h2>
-    <p class="subtitle">Loyihalaringizni shu yerdan boshqaring.</p>
 
+    <h2>Portfolio boshqaruvi</h2>
+    <p class="subtitle">
+      Interyer loyihalaringizni shu yerdan boshqaring.
+    </p>
+
+    <!-- YANGI LOYIHA -->
     <section class="add-section">
+
       <h3>Yangi loyiha qo‘shish</h3>
 
       <form id="projectForm">
@@ -38,13 +46,18 @@
           placeholder="Uy interyeri, Ofis, Restoran..."
         >
 
-        <label for="description">Loyiha haqida</label>
+        <label for="description">Loyiha haqida ma'lumot</label>
         <textarea
           id="description"
-          placeholder="Loyiha haqida qisqacha ma'lumot"
+          placeholder="Loyiha haqida qisqacha ma'lumot yozing..."
+          rows="5"
         ></textarea>
 
-        <label for="images">Loyiha rasmlari (kamida 5 ta) *</label>
+        <!-- KO'P RASM YUKLASH -->
+        <label for="images">
+          Loyiha rasmlari (kamida 5 ta) *
+        </label>
+
         <input
           type="file"
           id="images"
@@ -52,24 +65,37 @@
           multiple
           required
         >
-        <small>JPG, PNG yoki WEBP. Bir loyiha uchun 5–6 ta yoki undan ko‘p rasm tanlang. Birinchi rasm muqova bo‘ladi.</small>
+
+        <small>
+          JPG, PNG, WEBP formatlari.
+          Birinchi rasm muqova sifatida ishlatiladi.
+        </small>
 
         <div id="imagePreview"></div>
 
+        <!-- PDF -->
         <label for="pdf">PDF loyiha fayli (ixtiyoriy)</label>
+
         <input
           type="file"
           id="pdf"
           accept=".pdf,application/pdf"
         >
 
-        <label for="maxFile">3D Max fayli (ixtiyoriy)</label>
+        <!-- 3DS MAX -->
+        <label for="maxFile">
+          3D Max loyiha fayli (ixtiyoriy)
+        </label>
+
         <input
           type="file"
           id="maxFile"
           accept=".max"
         >
-        <small>3ds Max dasturida tayyorlangan .max loyiha fayli.</small>
+
+        <small>
+          Autodesk 3ds Max dasturida tayyorlangan .max fayli.
+        </small>
 
         <button type="submit" id="saveBtn">
           Loyihani saqlash
@@ -78,17 +104,29 @@
         <p id="status"></p>
 
       </form>
+
     </section>
 
+    <!-- JOYLANGAN LOYIHALAR -->
     <section class="projects-section">
+
       <h3>Joylangan loyihalar</h3>
-      <div id="projectsList"></div>
+
+      <div id="projectsList">
+        Loyihalar yuklanmoqda...
+      </div>
+
     </section>
 
   </main>
 
+  <!-- SUPABASE -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- CONFIG -->
   <script src="config.js"></script>
+
+  <!-- DASHBOARD -->
   <script src="dashboard.js"></script>
 
 </body>
