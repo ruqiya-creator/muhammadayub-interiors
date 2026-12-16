@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Muhammadayub Interiors</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>MUHAMMADAYUB <span>INTERIORS</span></h1>
+    <button id="logoutBtn">Chiqish</button>
+  </header>
+
+  <main class="container">
+    <h2>Portfolio boshqaruvi</h2>
+    <p class="subtitle">Loyihalaringizni shu yerdan boshqaring.</p>
+
+    <section class="add-section">
+      <h3>Yangi loyiha qo‘shish</h3>
+
+      <form id="projectForm">
+        <input type="text" id="title" placeholder="Loyiha nomi" required>
+
+        <input type="text" id="category" placeholder="Kategoriya (masalan: Uy interyeri)">
+
+        <textarea id="description" placeholder="Loyiha haqida qisqacha ma'lumot"></textarea>
+
+        <label>Muqova rasmi (JPG, PNG)</label>
+        <input type="file" id="cover" accept="image/jpeg,image/png,image/webp" required>
+
+        <label>PDF fayl (ixtiyoriy)</label>
+        <input type="file" id="pdf" accept=".pdf">
+
+        <label>DWG fayl (ixtiyoriy)</label>
+        <input type="file" id="dwg" accept=".dwg">
+
+        <button type="submit">Loyihani saqlash</button>
+        <p id="status"></p>
+      </form>
+    </section>
+
+    <section class="projects-section">
+      <h3>Joylangan loyihalar</h3>
+      <div id="projectsList"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
