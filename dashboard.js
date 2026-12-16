@@ -8,24 +8,29 @@ const logoutBtn = document.getElementById("logoutBtn");
 
 const bucket = "portfolio-files";
 
+// Supabase ulanishini tekshirish
+if (!supabaseClient) {
+  throw new Error("Supabase ulanmagan. config.js faylini tekshiring.");
+}
+
 // Admin huquqini tekshirish
 async function checkAdmin() {
   const { data: authData, error: authError } =
-    await supabase.auth.getUser();
+    await supabaseClient.auth.getUser();
 
   if (authError || !authData.user) {
     window.location.href = "admin.html";
     return false;
   }
 
-  const { data: profile, error } = await supabase
+  const { data: profile, error } = await supabaseClient
     .from("profiles")
     .select("role")
     .eq("user_id", authData.user.id)
     .single();
 
-  if (error || profile.role !== "admin") {
-    await supabase.auth.signOut();
+  if (error || !profile || profile.role !== "admin") {
+    await supabaseClient.auth.signOut();
     window.location.href = "admin.html";
     return false;
   }
@@ -42,15 +47,18 @@ async function uploadFile(file) {
   }
 
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-  const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
 
-  const { error } = await supabase.storage
+  const path = `${Date.now()}-${Math.random()
+    .toString(36)
+    .slice(2)}-${safeName}`;
+
+  const { error } = await supabaseClient.storage
     .from(bucket)
     .upload(path, file);
 
   if (error) throw error;
 
-  const { data } = supabase.storage
+  const { data } = supabaseClient.storage
     .from(bucket)
     .getPublicUrl(path);
 
@@ -61,19 +69,20 @@ async function uploadFile(file) {
 async function loadProjects() {
   projectsList.textContent = "Loyihalar yuklanmoqda...";
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseClient
     .from("projects")
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    projectsList.textContent = "Loyihalarni yuklashda xatolik yuz berdi.";
+    projectsList.textContent =
+      "Xatolik: " + error.message;
     return;
   }
 
   projectsList.innerHTML = "";
 
-  if (!data.length) {
+  if (!data || data.length === 0) {
     projectsList.textContent = "Hozircha loyihalar mavjud emas.";
     return;
   }
@@ -97,6 +106,7 @@ async function loadProjects() {
       const img = document.createElement("img");
       img.src = project.cover_image;
       img.alt = project.title;
+      img.style.maxWidth = "250px";
       card.prepend(img);
     }
 
@@ -113,42 +123,44 @@ async function loadProjects() {
       link.rel = "noopener noreferrer";
       link.style.display = "block";
       link.style.marginTop = "10px";
+
       card.append(link);
     });
 
     const deleteBtn = document.createElement("button");
     deleteBtn.type = "button";
     deleteBtn.textContent = "O‘chirish";
-    deleteBtn.addEventListener("click", () => deleteProject(project));
+
+    deleteBtn.addEventListener("click", () => {
+      deleteProject(project);
+    });
 
     card.append(deleteBtn);
     projectsList.append(card);
   });
 }
 
-// Loyihani va unga tegishli fayllarni o'chirish
+// Loyihaga tegishli fayl yo'lini olish
+function getStoragePath(url) {
+  if (!url) return null;
+
+  const marker = "/object/public/portfolio-files/";
+  const index = url.indexOf(marker);
+
+  if (index === -1) return null;
+
+  return decodeURIComponent(
+    url.slice(index + marker.length)
+  );
+}
+
+// Loyihani o'chirish
 async function deleteProject(project) {
   if (!confirm(`"${project.title}" loyihasini o‘chirmoqchimisiz?`)) {
     return;
   }
 
-  const paths = [
-    project.cover_image,
-    project.pdf_url,
-    project.dwg_url
-  ]
-    .filter(Boolean)
-    .map(url => {
-      const marker = "/object/public/portfolio-files/";
-      const index = url.indexOf(marker);
-
-      return index >= 0
-        ? decodeURIComponent(url.slice(index + marker.length))
-        : null;
-    })
-    .filter(Boolean);
-
-  const { error } = await supabase
+  const { error } = await supabaseClient
     .from("projects")
     .delete()
     .eq("id", project.id);
@@ -158,8 +170,14 @@ async function deleteProject(project) {
     return;
   }
 
+  const paths = [
+    getStoragePath(project.cover_image),
+    getStoragePath(project.pdf_url),
+    getStoragePath(project.dwg_url)
+  ].filter(Boolean);
+
   if (paths.length) {
-    const { error: storageError } = await supabase.storage
+    const { error: storageError } = await supabaseClient.storage
       .from(bucket)
       .remove(paths);
 
@@ -168,6 +186,7 @@ async function deleteProject(project) {
     }
   }
 
+  alert("Loyiha o‘chirildi!");
   await loadProjects();
 }
 
@@ -183,6 +202,11 @@ form.addEventListener("submit", async event => {
   const pdfFile = document.getElementById("pdf").files[0];
   const dwgFile = document.getElementById("dwg").files[0];
 
+  if (!title) {
+    statusText.textContent = "Loyiha nomini kiriting.";
+    return;
+  }
+
   if (!coverFile) {
     statusText.textContent = "Muqova rasmini tanlang.";
     return;
@@ -197,7 +221,7 @@ form.addEventListener("submit", async event => {
 
     statusText.textContent = "Loyiha saqlanmoqda...";
 
-    const { error } = await supabase
+    const { error } = await supabaseClient
       .from("projects")
       .insert([{
         title,
@@ -211,26 +235,42 @@ form.addEventListener("submit", async event => {
     if (error) throw error;
 
     form.reset();
-    statusText.textContent = "Loyiha muvaffaqiyatli saqlandi!";
+
+    statusText.textContent =
+      "Loyiha muvaffaqiyatli saqlandi!";
 
     await loadProjects();
 
   } catch (error) {
-    statusText.textContent = "Xatolik: " + error.message;
+    console.error(error);
+    statusText.textContent =
+      "Xatolik: " + error.message;
   }
 });
 
 // Admin paneldan chiqish
 logoutBtn.addEventListener("click", async () => {
-  await supabase.auth.signOut();
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Chiqishda xatolik: " + error.message);
+    return;
+  }
+
   window.location.href = "admin.html";
 });
 
-// Sahifani ishga tushirish
+// Dashboard ishga tushirish
 (async function init() {
-  const isAdmin = await checkAdmin();
+  try {
+    const isAdmin = await checkAdmin();
 
-  if (isAdmin) {
-    await loadProjects();
+    if (isAdmin) {
+      await loadProjects();
+    }
+  } catch (error) {
+    console.error("Dashboard xatosi:", error);
+    statusText.textContent =
+      "Xatolik yuz berdi: " + error.message;
   }
 })();
