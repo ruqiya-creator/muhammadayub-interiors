@@ -22,23 +22,61 @@
       <h3>Yangi loyiha qo‘shish</h3>
 
       <form id="projectForm">
-        <input type="text" id="title" placeholder="Loyiha nomi" required>
 
-        <input type="text" id="category" placeholder="Kategoriya (masalan: Uy interyeri)">
+        <label for="title">Loyiha nomi *</label>
+        <input
+          type="text"
+          id="title"
+          placeholder="Masalan: Modern Luxury Apartment"
+          required
+        >
 
-        <textarea id="description" placeholder="Loyiha haqida qisqacha ma'lumot"></textarea>
+        <label for="category">Kategoriya</label>
+        <input
+          type="text"
+          id="category"
+          placeholder="Uy interyeri, Ofis, Restoran..."
+        >
 
-        <label>Muqova rasmi (JPG, PNG)</label>
-        <input type="file" id="cover" accept="image/jpeg,image/png,image/webp" required>
+        <label for="description">Loyiha haqida</label>
+        <textarea
+          id="description"
+          placeholder="Loyiha haqida qisqacha ma'lumot"
+        ></textarea>
 
-        <label>PDF fayl (ixtiyoriy)</label>
-        <input type="file" id="pdf" accept=".pdf">
+        <label for="images">Loyiha rasmlari (kamida 5 ta) *</label>
+        <input
+          type="file"
+          id="images"
+          accept="image/jpeg,image/png,image/webp"
+          multiple
+          required
+        >
+        <small>JPG, PNG yoki WEBP. Bir loyiha uchun 5–6 ta yoki undan ko‘p rasm tanlang. Birinchi rasm muqova bo‘ladi.</small>
 
-        <label>DWG fayl (ixtiyoriy)</label>
-        <input type="file" id="dwg" accept=".dwg">
+        <div id="imagePreview"></div>
 
-        <button type="submit">Loyihani saqlash</button>
+        <label for="pdf">PDF loyiha fayli (ixtiyoriy)</label>
+        <input
+          type="file"
+          id="pdf"
+          accept=".pdf,application/pdf"
+        >
+
+        <label for="maxFile">3D Max fayli (ixtiyoriy)</label>
+        <input
+          type="file"
+          id="maxFile"
+          accept=".max"
+        >
+        <small>3ds Max dasturida tayyorlangan .max loyiha fayli.</small>
+
+        <button type="submit" id="saveBtn">
+          Loyihani saqlash
+        </button>
+
         <p id="status"></p>
+
       </form>
     </section>
 
@@ -46,10 +84,12 @@
       <h3>Joylangan loyihalar</h3>
       <div id="projectsList"></div>
     </section>
+
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="dashboard.js"></script>
+
 </body>
 </html>
