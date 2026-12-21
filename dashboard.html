@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -53,7 +52,7 @@
           rows="5"
         ></textarea>
 
-        <!-- KO'P RASM YUKLASH -->
+        <!-- RASMLAR -->
         <label for="images">
           Loyiha rasmlari (kamida 5 ta) *
         </label>
@@ -67,34 +66,53 @@
         >
 
         <small>
-          JPG, PNG, WEBP formatlari.
-          Birinchi rasm muqova sifatida ishlatiladi.
+          JPG, PNG, WEBP. Birinchi rasm muqova bo‘ladi.
+          Rasmlar yuklashdan oldin avtomatik siqiladi, shuning uchun
+          katta rasm tanlayverishingiz mumkin.
         </small>
 
         <div id="imagePreview"></div>
 
         <!-- PDF -->
-        <label for="pdf">PDF loyiha fayli (ixtiyoriy)</label>
-
+        <label for="pdf">PDF loyiha fayli (ixtiyoriy, 50 MB gacha)</label>
         <input
           type="file"
           id="pdf"
           accept=".pdf,application/pdf"
         >
 
+        <label for="pdfLink">
+          yoki PDF havolasi (fayl katta bo‘lsa: Google Drive / Mega)
+        </label>
+        <input
+          type="url"
+          id="pdfLink"
+          placeholder="https://drive.google.com/file/d/..."
+        >
+
         <!-- 3DS MAX -->
         <label for="maxFile">
-          3D Max loyiha fayli (ixtiyoriy)
+          3D Max loyiha fayli (ixtiyoriy, 50 MB gacha)
         </label>
-
         <input
           type="file"
           id="maxFile"
           accept=".max"
         >
 
+        <label for="maxLink">
+          yoki 3ds Max havolasi (katta fayllar uchun tavsiya etiladi)
+        </label>
+        <input
+          type="url"
+          id="maxLink"
+          placeholder="https://drive.google.com/file/d/... yoki https://mega.nz/..."
+        >
+
         <small>
-          Autodesk 3ds Max dasturida tayyorlangan .max fayli.
+          Katta .max faylni Google Drive yoki Mega'ga yuklab,
+          "Havolasi bor har kim ko‘ra oladi" qilib ulashing va havolani shu yerga qo‘ying.
+          Fayl tanlasangiz, havola e’tiborga olinmaydi.
         </small>
 
         <button type="submit" id="saveBtn">
